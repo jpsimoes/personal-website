@@ -11,18 +11,46 @@ const essays = (await getCollection('writing')).sort(
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const profiles = {
+  orcid: 'https://orcid.org/0000-0003-3397-2319',
+  twente: 'https://people.utwente.nl/j.pianosimoes',
+  pure: 'https://research.utwente.nl/en/persons/jorge-piano-simoes/',
+  scholar: 'https://scholar.google.com/citations?user=CBjxV3cAAAAJ&hl=en',
+  linkedin: 'https://www.linkedin.com/in/jorge-piano-simoes-71671311a/',
+  github: 'https://github.com/jpsimoes/',
+};
+const name = 'Jorge Piano Simões';
+const description = 'Assistant Professor at the University of Twente, affiliated with Roessingh Research and Development. I study digital health, chronic pain, tinnitus and mental health.';
+const rrd = { '@type': 'Organization', name: 'Roessingh Research and Development', url: 'https://rrd.nl/' };
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/', Astro.site).href,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': profiles.orcid,
+    name,
+    alternateName: ['Jorge Piano Simoes', 'Jorge Simões'],
+    description,
+    image: new URL(portrait.src, Astro.site).href,
+    jobTitle: 'Assistant Professor',
+    worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Twente', url: 'https://www.utwente.nl/' },
+    affiliation: rrd,
+    sameAs: Object.values(profiles),
+    knowsAbout: ['Digital phenotyping', 'Ecological momentary assessment', 'Digital mental health', 'Chronic pain', 'Tinnitus'],
+  },
+};
 ---
 
-<Base
-  title="Jorge Piano Simões"
-  description="Health psychologist at the University of Twente working on chronic conditions, digital interventions, and AI."
->
+<Base title={name} description={description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(profile)} />
   <main>
     <header class="intro reveal">
-      <h1>Jorge Piano Simões</h1>
+      <h1>{name}</h1>
       <p class="role">
-        Assistant Professor, Health Psychology, AI &amp; Technology ·
-        <a href="https://people.utwente.nl/j.pianosimoes">University of Twente</a>
+        Assistant Professor, Psychology, Health &amp; Technology ·
+        <a href={profiles.twente} rel="me">University of Twente</a>
       </p>
       <p>
         I study how people live with chronic conditions like tinnitus, chronic pain,
@@ -30,12 +58,11 @@ const fmt = (d: Date) =>
         resilience.
       </p>
       <p>
-        At the University of Twente and at Roessingh rehabilitation clinic in Enschede,
-        I design and evaluate technology-based interventions for chronic pain. My work
-        mixes therapeutic approaches (ACT, CBT, behaviour change) with machine learning,
-        wearable sensors, and smartphone tracking, so I can see what happens in
-        people’s daily lives, not just in the lab, and figure out what works,
-        for whom, and why.
+        I’m also affiliated with <a href={rrd.url}>{rrd.name}</a> (RRD) in Enschede,
+        where I design and evaluate digital interventions for chronic pain. I combine
+        approaches from psychology (ACT, CBT and behaviour change) with machine learning.
+        Smartphone surveys and wearable sensors help me study how symptoms change
+        throughout the day and when support might be most useful.
       </p>
       <p>
         Away from work you’ll find me with my three kids, at the lake with a fishing
@@ -43,8 +70,9 @@ const fmt = (d: Date) =>
       </p>
       <p class="contact-line label">
         <a href="mailto:j.pianosimoes@utwente.nl"><Icon name="email" />Email</a>
-        <a href="https://www.linkedin.com/in/jorge-piano-simoes-71671311a/"><Icon name="linkedin" />LinkedIn</a>
-        <a href="https://scholar.google.com/citations?user=CBjxV3cAAAAJ&hl=en"><Icon name="scholar" />Scholar</a>
+        <a href={profiles.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a>
+        <a href={profiles.scholar} rel="me"><Icon name="scholar" />Scholar</a>
+        <a href={profiles.orcid} rel="me"><Icon name="orcid" />ORCID</a>
       </p>
       <Image
         class="portrait"
@@ -84,17 +112,17 @@ const fmt = (d: Date) =>
           </h3>
           <p class="venue label">npj Digital Medicine · 2026</p>
           <p>
-            A meta-regression across 169 trials, pulling apart which active ingredients
-            of mental health apps actually drive improvement in depression and anxiety.
+            Across 169 trials, we examined which features of mental health apps were
+            associated with improvements in depression and anxiety.
           </p>
         </li>
         <li>
           <h3>
-            <a href="https://scholar.google.com/citations?user=CBjxV3cAAAAJ&hl=en"
+            <a href={profiles.scholar}
               >Full publication record</a
             >
           </h3>
-          <p>Everything else, on Google Scholar.</p>
+          <p>Browse Google Scholar or visit my <a href={profiles.pure} rel="me">Twente research profile</a>.</p>
         </li>
       </ol>
     </section>
@@ -121,10 +149,10 @@ const fmt = (d: Date) =>
 
     <footer class="colophon reveal">
       <p class="links label">
-        <a href="https://www.linkedin.com/in/jorge-piano-simoes-71671311a/" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-        <a href="https://github.com/jpsimoes/" aria-label="GitHub"><Icon name="github" /></a>
-        <a href="https://orcid.org/0000-0003-3397-2319" aria-label="ORCID"><Icon name="orcid" /></a>
-        <a href="https://people.utwente.nl/j.pianosimoes" aria-label="University of Twente"><Icon name="university" /></a>
+        <a href={profiles.linkedin} rel="me" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        <a href={profiles.github} rel="me" aria-label="GitHub"><Icon name="github" /></a>
+        <a href={profiles.orcid} rel="me" aria-label="ORCID"><Icon name="orcid" /></a>
+        <a href={profiles.twente} rel="me" aria-label="University of Twente"><Icon name="university" /></a>
       </p>
       <p>
         © 2026 Jorge Piano Simões · Writing licensed under
