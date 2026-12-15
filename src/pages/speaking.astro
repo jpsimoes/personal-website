@@ -16,21 +16,21 @@ const texts = [
 ---
 
 <Base
-  title={`Speaker kit — ${name}`}
-  description="Biographies, an introduction, two portraits and a short CV for event organisers inviting Jorge Piano Simões, Assistant Professor at the University of Twente."
+  title={`Talks & speaker kit — ${name}`}
+  description="Conference talks by Jorge Piano Simões on tinnitus outcomes and digital phenotyping, with Berlin slides, speaker biographies, portraits and a short CV."
 >
   <main>
     <nav class="crumb label">
       <a href="/"><span aria-hidden="true">← </span>{name}</a>
     </nav>
     <header>
-      <h1>Speaker kit</h1>
+      <h1>Talks &amp; speaker kit</h1>
       <p>
         For speaking invitations, please <a href={email}>email me</a> with the date,
         audience and topic you have in mind.
       </p>
       <p class="download">
-        <a href={kit + '.zip'} download><span aria-hidden="true">↓ </span>Download the complete kit</a>
+        <a href={kit + '.zip'} download><span aria-hidden="true">↓ </span>Download the speaker kit</a>
         <span class="label">ZIP · 2.9 MB</span>
       </p>
       <nav class="links" aria-label="Individual documents">
@@ -41,10 +41,41 @@ const texts = [
     </header>
 
     <nav class="links contents" aria-label="On this page">
+      <a href="#talks">Selected talks</a>
       <a href="#short">Biographies</a>
       <a href="#intro">Introduction</a>
       <a href="#portraits">Portraits</a>
     </nav>
+
+    <section id="talks" aria-labelledby="talks-title">
+      <h2 id="talks-title">Selected talks</h2>
+      <article id="berlin-2026">
+        <p class="event">Tinnitus Research Initiative · Berlin · <time datetime="2026-09-16">16 September 2026</time></p>
+        <h3>Outcome measures in tinnitus trials</h3>
+        <p>
+          What does a change in a tinnitus score tell us about someone’s daily life?
+          I compared three questionnaires used in the UNITI trial and asked when
+          it makes sense to combine answers about hearing, mood and daily activities
+          into one score.
+        </p>
+        <div class="slides">
+          <a href="/files/talks/Jorge-Piano-Simoes-TRI-Berlin-2026.pdf" download>
+            <span aria-hidden="true">↓ </span>Download Berlin slides
+          </a>
+          <span>PDF · 16 slides · 352 kB</span>
+        </div>
+      </article>
+      <article id="utrecht-2025">
+        <p class="event">NWO ICT.OPEN · Utrecht · <time datetime="2025-04-16">16 April 2025</time></p>
+        <h3>Digital phenotyping in cancer survivorship</h3>
+        <p>
+          Would people who have had cancer want to use their phone or smartwatch
+          to monitor their mental health? I discussed a University of Twente study
+          in which 12 cancer survivors weighed the prospect of earlier support
+          against concerns about privacy, accuracy and control over their data.
+        </p>
+      </article>
+    </section>
 
     {texts.map(({ id, label, length }) => (
       <section id={id} aria-labelledby={id + '-title'}>
@@ -159,6 +190,34 @@ const texts = [
     padding-top: 1.85rem;
   }
   h2 { margin-bottom: 0; }
+  article {
+    margin-top: 1.4rem;
+    scroll-margin-top: 1.5rem;
+  }
+  article + article {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.4rem;
+  }
+  article h3 {
+    font-size: 1.18rem;
+    margin-bottom: 0.45rem;
+  }
+  article p { margin: 0; }
+  .event, .slides > span {
+    color: var(--ink-soft);
+    font: 500 0.75rem/1.6 var(--sans);
+    letter-spacing: 0.025em;
+  }
+  .event { margin-bottom: 0.45rem; }
+  time { white-space: nowrap; }
+  .slides {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.85rem;
+    margin-top: 0.55rem;
+    font-weight: 500;
+  }
   .heading {
     display: flex;
     align-items: center;
