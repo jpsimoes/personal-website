@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/portrait.png';
+import bios from '../data/bios.json';
+import { email, name, profiles, shortCV } from '../data/profile';
+
+const kit = '/files/speaking/Jorge-Piano-Simoes-speaker-kit';
+const headshot = '/files/speaking/Jorge-Piano-Simoes-headshot.jpg';
+const texts = [
+  { id: 'short', label: 'Short bio', length: '50 words' },
+  { id: 'medium', label: 'Programme bio', length: '100 words' },
+  { id: 'long', label: 'Full bio', length: '200 words' },
+  { id: 'intro', label: 'Introduction for the chair', length: 'About 25 seconds' },
+] as const;
+---
+
+<Base
+  title={`Speaker kit — ${name}`}
+  description="Biographies, an introduction, two portraits and a short CV for event organisers inviting Jorge Piano Simões, Assistant Professor at the University of Twente."
+>
+  <main>
+    <nav class="crumb label">
+      <a href="/"><span aria-hidden="true">← </span>{name}</a>
+    </nav>
+    <header>
+      <h1>Speaker kit</h1>
+      <p>
+        For speaking invitations, please <a href={email}>email me</a> with the date,
+        audience and topic you have in mind.
+      </p>
+      <p class="download">
+        <a href={kit + '.zip'} download><span aria-hidden="true">↓ </span>Download the complete kit</a>
+        <span class="label">ZIP · 2.9 MB</span>
+      </p>
+      <nav class="links" aria-label="Individual documents">
+        <a href={shortCV}>Short CV (PDF)</a>
+        <a href={kit + '.pdf'}>Bios (PDF)</a>
+        <a href={kit + '.docx'} download>Bios (Word)</a>
+      </nav>
+    </header>
+
+    <nav class="links contents" aria-label="On this page">
+      <a href="#short">Biographies</a>
+      <a href="#intro">Introduction</a>
+      <a href="#portraits">Portraits</a>
+    </nav>
+
+    {texts.map(({ id, label, length }) => (
+      <section id={id} aria-labelledby={id + '-title'}>
+        <div class="heading">
+          <div>
+            <h2 id={id + '-title'}>{label}</h2>
+            <span class="label">{length}</span>
+          </div>
+          <button type="button" class="copy" aria-describedby={id + '-title'} hidden>
+            Copy text
+          </button>
+        </div>
+        <div class="words">
+          {bios[id].split('\n\n').map((para) => <p>{para}</p>)}
+        </div>
+        <p class="status" role="status"></p>
+      </section>
+    ))}
+
+    <section id="portraits">
+      <h2>Portraits</h2>
+      <p>
+        Please <a href={email}>check with me</a> about photo credit and permission
+        before publishing either image.
+      </p>
+      <div class="portraits">
+        <a href={headshot} download>
+          <img src={headshot} width="320" height="320" loading="lazy" alt="University of Twente headshot of Jorge Piano Simões" />
+          Download headshot
+          <span>JPEG · 320 × 320</span>
+        </a>
+        <a href={portrait.src} download="Jorge-Piano-Simoes-portrait.png">
+          <Image src={portrait} width={175} densities={[1, 2]} format="webp" loading="lazy" alt="Vertical portrait of Jorge Piano Simões" />
+          Download portrait
+          <span>PNG · 630 × 854</span>
+        </a>
+      </div>
+    </section>
+
+    <hr />
+    <footer class="colophon">
+      <nav class="links" aria-label="Research profiles">
+        <a href={profiles.pure} rel="me">Twente research profile (Pure)</a>
+        <a href={profiles.scholar} rel="me">Google Scholar</a>
+        <a href={profiles.orcid} rel="me">ORCID</a>
+      </nav>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  for (const section of document.querySelectorAll('section')) {
+    const button = section.querySelector<HTMLButtonElement>('.copy');
+    const words = section.querySelector('.words');
+    const status = section.querySelector('.status');
+    if (!button || !words || !status) continue;
+
+    let clearStatus: number;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(clearStatus);
+      const text = Array.from(words.querySelectorAll('p'), (p) => p.textContent).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied to clipboard.';
+        clearStatus = window.setTimeout(() => { status.textContent = ''; }, 3000);
+      } catch {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(words);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        status.textContent = selection?.toString()
+          ? 'Text selected. Use your browser’s Copy command.'
+          : 'Select the text above and copy it manually.';
+      }
+    });
+  }
+</script>
+
+<style>
+  header h1 { margin-bottom: 1.2rem; }
+  .download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.85rem;
+    font-weight: 500;
+    font-size: 1.12rem;
+    margin: 1.5rem 0 0.4rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+    font-size: 0.93rem;
+  }
+  .contents {
+    border-block: 1px solid var(--hairline);
+    padding-block: 0.9rem;
+    margin-top: 2rem;
+    font: 500 0.78rem/1.6 var(--sans);
+  }
+  section {
+    scroll-margin-top: 1.5rem;
+    margin-top: 1.85rem;
+  }
+  section + section {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1.85rem;
+  }
+  h2 { margin-bottom: 0; }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .copy {
+    flex: none;
+    color: var(--green);
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: 0.3rem;
+    font: 500 0.78rem/1.4 var(--sans);
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+  }
+  .copy:hover { border-color: currentColor; }
+  .status {
+    font: 500 0.8rem/1.45 var(--sans);
+    color: var(--green);
+  }
+  .status:empty { margin: 0; }
+  #intro .words { font-style: italic; font-size: 1.08rem; }
+  #portraits h2 { margin-bottom: 0.9rem; }
+  .portraits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.6rem 2rem;
+    margin-top: 1.5rem;
+  }
+  .portraits a { display: block; }
+  .portraits img {
+    display: block;
+    width: auto;
+    height: min(41vw, 13rem);
+    margin-bottom: 0.65rem;
+    border-radius: 0.4rem;
+  }
+  .portraits span {
+    display: block;
+    font: 400 0.76rem/1.5 var(--sans);
+    color: var(--ink-soft);
+  }
+  @media print {
+    button, .contents, .status, .download { display: none; }
+    section { break-inside: avoid; }
+  }
+</style>

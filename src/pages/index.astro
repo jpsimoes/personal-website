@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import portrait from '../assets/portrait.png';
+import { email, name, profiles, shortCV } from '../data/profile';
 
 const essays = (await getCollection('writing')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -12,15 +13,6 @@ const essays = (await getCollection('writing')).sort(
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-const profiles = {
-  orcid: 'https://orcid.org/0000-0003-3397-2319',
-  twente: 'https://people.utwente.nl/j.pianosimoes',
-  pure: 'https://research.utwente.nl/en/persons/jorge-piano-simoes/',
-  scholar: 'https://scholar.google.com/citations?user=CBjxV3cAAAAJ&hl=en',
-  linkedin: 'https://www.linkedin.com/in/jorge-piano-simoes-71671311a/',
-  github: 'https://github.com/jpsimoes/',
-};
-const name = 'Jorge Piano Simões';
 const description = 'Assistant Professor at the University of Twente, affiliated with Roessingh Research and Development. I study digital health, chronic pain, tinnitus and mental health.';
 const rrd = { '@type': 'Organization', name: 'Roessingh Research and Development', url: 'https://rrd.nl/' };
 const profile = {
@@ -69,11 +61,16 @@ const profile = {
         rod, or at the movies.
       </p>
       <p class="contact-line label">
-        <a href="mailto:j.pianosimoes@utwente.nl"><Icon name="email" />Email</a>
+        <a href={email}><Icon name="email" />Email</a>
         <a href={profiles.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a>
         <a href={profiles.scholar} rel="me"><Icon name="scholar" />Scholar</a>
         <a href={profiles.orcid} rel="me"><Icon name="orcid" />ORCID</a>
       </p>
+      <nav class="resources" aria-label="Work and speaking">
+        <a href="#work-with-me">Work with me</a>
+        <a href={shortCV}>Short CV (PDF)</a>
+        <a href="/speaking/">Speaker kit</a>
+      </nav>
       <Image
         class="portrait"
         src={portrait}
@@ -129,6 +126,21 @@ const profile = {
 
     <hr />
 
+    <section id="work-with-me" class="reveal">
+      <h2>Work with me</h2>
+      <p>
+        I welcome enquiries from potential collaborators, prospective PhD researchers
+        and students looking for a research internship.
+      </p>
+      <p>
+        Please <a href={email}>email me</a> a few sentences about the question you want
+        to explore, how it fits my research and what you would like to do together.
+        For internships, please include your study programme and preferred dates.
+      </p>
+    </section>
+
+    <hr />
+
     <section id="writing" class="reveal">
       <h2>Writing</h2>
       <ol class="essay-list" role="list">
@@ -162,3 +174,16 @@ const profile = {
     </footer>
   </main>
 </Base>
+
+<style>
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  #work-with-me {
+    scroll-margin-top: 2rem;
+  }
+</style>
