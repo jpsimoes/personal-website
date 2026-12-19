@@ -47,6 +47,16 @@ const { title, description, type = 'website', publishedTime } = Astro.props;
   </head>
   <body>
     <slot />
+    <script is:inline>
+      if (location.origin === 'https://jorgepianosimoes.com' ||
+          location.origin === 'https://www.jorgepianosimoes.com') {
+        const counter = document.createElement('script');
+        counter.dataset.goatcounter = 'https://jorgepianosimoes.goatcounter.com/count';
+        counter.async = true;
+        counter.src = 'https://gc.zgo.at/count.js';
+        document.head.appendChild(counter);
+      }
+    </script>
     <script>
       const observer = new IntersectionObserver(
         (entries) => {
