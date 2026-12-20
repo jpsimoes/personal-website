@@ -6,3 +6,4 @@ dist/
 /.quarto/
 _site/
 .playwright-mcp/
+/.claude/
