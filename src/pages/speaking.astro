@@ -1,4 +1,5 @@
 ---
+import { statSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import portrait from '../assets/portrait.png';
@@ -6,6 +7,7 @@ import bios from '../data/bios.json';
 import { email, name, profiles, shortCV } from '../data/profile';
 
 const kit = '/files/speaking/Jorge-Piano-Simoes-speaker-kit';
+const kitSizeMB = (statSync(`public${kit}.zip`).size / 1_000_000).toFixed(1);
 const headshot = '/files/speaking/Jorge-Piano-Simoes-headshot.jpg';
 const texts = [
   { id: 'short', label: 'Short bio', length: '50 words' },
@@ -31,7 +33,7 @@ const texts = [
       </p>
       <p class="download">
         <a href={kit + '.zip'} download><span aria-hidden="true">↓ </span>Download the speaker kit</a>
-        <span class="label">ZIP · 2.9 MB</span>
+        <span class="label">ZIP · {kitSizeMB} MB</span>
       </p>
       <nav class="links" aria-label="Individual documents">
         <a href={shortCV}>Short CV (PDF)</a>
